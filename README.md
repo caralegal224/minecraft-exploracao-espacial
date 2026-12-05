@@ -13,9 +13,15 @@ Funciona no Minecraft Bedrock (celular, tablet, console e Windows), sem experime
 
 No modo Criativo, pesquise "meteorito", "estelar" ou "alienzinho". O mob aparece pelo **Ovo Gerador de Alienzinho**.
 
+## Download
+
+Todas as versões ficam na pasta [`downloads/`](downloads/). A mais recente:
+**[ExploracaoEspacial-v0.1.0.mcaddon](downloads/ExploracaoEspacial-v0.1.0.mcaddon)**
+(abra o link e toque em *Download* / *View raw*).
+
 ## Como instalar no celular (Android)
 
-1. Baixe o arquivo `ExploracaoEspacial-vX.Y.Z.mcaddon`.
+1. Baixe o arquivo `.mcaddon` da pasta `downloads/`.
 2. Abra pelo **ZArchiver**: toque rápido no arquivo, depois na **setinha ↗** ao lado de "Exibir", e escolha **Minecraft**.
 3. No mundo, ative **Exploração Espacial** em *Pacotes de Comportamento* (o de recursos vem junto).
 
@@ -28,6 +34,7 @@ packs/BP/     pacote de comportamento (o que as coisas fazem)
 packs/RP/     pacote de recursos (texturas, modelos, animações, nomes)
 tools/texturas.py   desenha as texturas em pixel art
 tools/build.py      valida os JSON e gera dist/*.mcaddon
+downloads/          cópia do .mcaddon de cada versão publicada
 VERSION             versão atual (copiada para os manifest.json no build)
 CHANGELOG.md        o que mudou em cada versão
 ```
