@@ -23,7 +23,8 @@ Todas as versões ficam na pasta [`downloads/`](downloads/). A mais recente:
 
 1. Baixe o arquivo `.mcaddon` da pasta `downloads/`.
 2. Abra pelo **ZArchiver**: toque rápido no arquivo, depois na **setinha ↗** ao lado de "Exibir", e escolha **Minecraft**.
-3. No mundo, ative **Exploração Espacial** em *Pacotes de Comportamento* (o de recursos vem junto).
+3. Se o arquivo baixar como `.mcaddon.txt`, renomeie no ZArchiver (toque e segure → Renomear) tirando o `.txt` do final. O arquivo certo tem poucos KB; se for bem maior, foi baixada a página do GitHub e não o arquivo.
+4. No mundo, ative **Exploração Espacial** em *Pacotes de Comportamento* (o de recursos vem junto).
 
 Ao atualizar para uma versão nova, basta importar o arquivo novo: a versão maior substitui a antiga.
 
