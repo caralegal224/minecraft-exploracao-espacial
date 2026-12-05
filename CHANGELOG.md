@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.2
+- **Foguete**: esquerda/direita do joystick estavam invertidas; corrigido.
+- **Meteoritos** não aparecem mais flutuando: agora ficam encravados no chão (só substituem terra, pedra, areia etc., nunca o ar).
+- **Capacete Espacial**: corrigida a duplicação ao vestir tocando na tela (o capacete ia para a cabeça e uma cópia ficava na mão).
+
 ## v0.2.1
 - **Foguete** agora é pilotado pelo **joystick**: frente/trás vai na direção do olhar (olhe pra cima e vá pra frente pra subir), esquerda/direita vai de lado. Sem mexer o joystick, ele **fica parado no ar**. O botão de pular também sobe (se a versão do jogo permitir).
 - Ao embarcar, a câmera muda pra **terceira pessoa**; ao sair, volta ao normal.

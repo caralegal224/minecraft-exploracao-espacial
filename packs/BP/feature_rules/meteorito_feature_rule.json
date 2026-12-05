@@ -38,7 +38,7 @@
           16
         ]
       },
-      "y": "query.heightmap(variable.worldx, variable.worldz)",
+      "y": "query.heightmap(variable.worldx, variable.worldz) - 1",
       "z": {
         "distribution": "uniform",
         "extent": [

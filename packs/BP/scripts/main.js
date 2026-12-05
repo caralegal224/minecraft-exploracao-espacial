@@ -25,6 +25,33 @@ function atualizarCapacetes() {
   }
 }
 
+// Correção de duplicação: ao vestir tocando na tela, o jogo às vezes equipa o
+// capacete e também deixa uma cópia na mão. Se antes do toque a cabeça NÃO tinha
+// um capacete espacial e depois a mão ainda tem um, a cópia da mão é removida.
+// (Se a cabeça já tinha um capacete, a troca é legítima e nada é removido.)
+function vigiarDuplicacaoCapacete() {
+  world.beforeEvents.itemUse.subscribe((ev) => {
+    if (ev.itemStack?.typeId !== CAPACETE) return;
+    const player = ev.source;
+    let cabecaAntes;
+    try {
+      cabecaAntes = player.getComponent("minecraft:equippable")?.getEquipment(mc.EquipmentSlot.Head)?.typeId;
+    } catch { return; }
+    if (cabecaAntes === CAPACETE) return;
+
+    system.runTimeout(() => {
+      try {
+        const equip = player.getComponent("minecraft:equippable");
+        const cabeca = equip?.getEquipment(mc.EquipmentSlot.Head);
+        const mao = equip?.getEquipment(mc.EquipmentSlot.Mainhand);
+        if (cabeca?.typeId === CAPACETE && mao?.typeId === CAPACETE) {
+          equip.setEquipment(mc.EquipmentSlot.Mainhand, undefined);
+        }
+      } catch {}
+    }, 2);
+  });
+}
+
 // ---------------------------------------------------------- foguete
 const VEL_MAX = 0.6;     // blocos por tick (~12 blocos/s)
 const SUAVIDADE = 0.15;  // 0..1: quanto a velocidade se aproxima do alvo a cada tick
@@ -61,9 +88,9 @@ function pilotar(foguete, piloto) {
     // esquerda/direita: de lado, sempre na horizontal
     const ladoX = Math.cos(yaw), ladoZ = Math.sin(yaw);
     alvo = {
-      x: (olhar.x * ctrl.frente - ladoX * ctrl.lado) * VEL_MAX,
+      x: (olhar.x * ctrl.frente + ladoX * ctrl.lado) * VEL_MAX,
       y: olhar.y * ctrl.frente * VEL_MAX + ctrl.subir * VEL_MAX * 0.6,
-      z: (olhar.z * ctrl.frente - ladoZ * ctrl.lado) * VEL_MAX,
+      z: (olhar.z * ctrl.frente + ladoZ * ctrl.lado) * VEL_MAX,
     };
   } else {
     // versão do jogo sem leitura de joystick: segue o olhar (comportamento antigo)
@@ -169,6 +196,9 @@ function iniciar() {
   system.runInterval(atualizarFoguetes, 1);
   system.runInterval(procurarMeteoritos, 200); // a cada 10 s
 }
+
+// eventos podem ser assinados logo no carregamento do script
+try { vigiarDuplicacaoCapacete(); } catch {}
 
 if (world.afterEvents?.worldLoad) {
   world.afterEvents.worldLoad.subscribe(iniciar);

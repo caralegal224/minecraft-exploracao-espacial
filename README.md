@@ -3,7 +3,7 @@
 Add-on de exploração espacial feito aos poucos, versão por versão.
 Funciona no Minecraft Bedrock (celular, tablet, console e Windows) 1.21.90 ou mais novo, sem experimentos ativados.
 
-## Conteúdo atual (v0.2.1)
+## Conteúdo atual (v0.2.2)
 
 | | Nome | Detalhes |
 |---|---|---|
@@ -29,7 +29,7 @@ No Criativo, pesquise "meteorito", "estelar", "capacete", "foguete" ou "alienzin
 ## Download
 
 Todas as versões ficam na pasta [`downloads/`](downloads/). A mais recente:
-**[ExploracaoEspacial-v0.2.1.mcaddon](downloads/ExploracaoEspacial-v0.2.1.mcaddon)**
+**[ExploracaoEspacial-v0.2.2.mcaddon](downloads/ExploracaoEspacial-v0.2.2.mcaddon)**
 (abra o link e toque em *Download* / *View raw*).
 
 ## Como instalar no celular (Android)
