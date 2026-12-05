@@ -6,13 +6,13 @@
     "uuid": "7a9d7e08-4aa7-4e80-9ee2-7f9948a97e1c",
     "version": [
       0,
-      1,
+      2,
       0
     ],
     "min_engine_version": [
       1,
       21,
-      0
+      90
     ]
   },
   "modules": [
@@ -21,7 +21,18 @@
       "uuid": "feebc3fd-791a-41cf-bd60-2e5e6ff4f6d3",
       "version": [
         0,
-        1,
+        2,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ab995cba-f7fe-4023-ab6a-499a21689030",
+      "entry": "scripts/main.js",
+      "version": [
+        0,
+        2,
         0
       ]
     }
@@ -31,9 +42,13 @@
       "uuid": "dee9f623-3521-4341-a9d0-c58e5b36d292",
       "version": [
         0,
-        1,
+        2,
         0
       ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
     }
   ]
 }

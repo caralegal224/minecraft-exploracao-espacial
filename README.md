@@ -1,22 +1,35 @@
 # Exploração Espacial — add-on para Minecraft Bedrock
 
 Add-on de exploração espacial feito aos poucos, versão por versão.
-Funciona no Minecraft Bedrock (celular, tablet, console e Windows), sem experimentos ativados.
+Funciona no Minecraft Bedrock (celular, tablet, console e Windows) 1.21.90 ou mais novo, sem experimentos ativados.
 
-## Conteúdo atual (v0.1.0)
+## Conteúdo atual (v0.2.0)
 
 | | Nome | Detalhes |
 |---|---|---|
-| Bloco | **Meteorito** | Rocha com veios incandescentes, brilha fraco. Quebrado, solta 1–3 Fragmentos Estelares |
-| Item | **Fragmento Estelar** | Material base para as próximas versões |
-| Mob | **Alienzinho** | Pequeno visitante de traje espacial. Anda à toa, vira a cabeça pra te olhar, foge quando apanha e pode soltar fragmentos |
+| Bloco | **Meteorito** | Rocha com veios incandescentes, brilha fraco. Aparece sozinho pelo mundo. Quebrado, solta 1–3 Fragmentos Estelares |
+| Item | **Fragmento Estelar** | Material base das receitas |
+| Armadura | **Capacete Espacial** | Dá visão noturna e respiração aquática enquanto vestido |
+| Veículo | **Foguete** | Toque para embarcar; voa para onde você olha. Agache para sair (de preferência já no chão!) |
+| Mob | **Alienzinho** | Visitante de traje espacial. Aparece em cima de meteoritos, anda à toa, vira a cabeça pra te olhar e foge quando apanha |
 
-No modo Criativo, pesquise "meteorito", "estelar" ou "alienzinho". O mob aparece pelo **Ovo Gerador de Alienzinho**.
+### Receitas (mesa de trabalho)
+
+```
+Capacete Espacial        Foguete
+F I F                    . F .
+I V I                    I V I
+                         I F I
+F = Fragmento Estelar   I = Barra de ferro   V = Vidro
+```
+
+Meteoritos só aparecem em **terreno gerado depois** de instalar a v0.2.0: explore áreas novas ou crie um mundo novo.
+No Criativo, pesquise "meteorito", "estelar", "capacete", "foguete" ou "alienzinho".
 
 ## Download
 
 Todas as versões ficam na pasta [`downloads/`](downloads/). A mais recente:
-**[ExploracaoEspacial-v0.1.0.mcaddon](downloads/ExploracaoEspacial-v0.1.0.mcaddon)**
+**[ExploracaoEspacial-v0.2.0.mcaddon](downloads/ExploracaoEspacial-v0.2.0.mcaddon)**
 (abra o link e toque em *Download* / *View raw*).
 
 ## Como instalar no celular (Android)

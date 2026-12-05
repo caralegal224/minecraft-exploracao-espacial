@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "espaco:foguete_entidade",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/foguete"
+      },
+      "geometry": {
+        "default": "geometry.foguete"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

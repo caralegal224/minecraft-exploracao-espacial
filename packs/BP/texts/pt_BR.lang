@@ -1,4 +1,8 @@
 entity.espaco:alienzinho.name=Alienzinho
 item.spawn_egg.entity.espaco:alienzinho.name=Ovo Gerador de Alienzinho
+entity.espaco:foguete_entidade.name=Foguete
 item.espaco:fragmento_estelar=Fragmento Estelar
+item.espaco:capacete_espacial=Capacete Espacial
+item.espaco:foguete=Foguete
 tile.espaco:meteorito.name=Meteorito
+action.interact.embarcar=Embarcar

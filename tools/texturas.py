@@ -82,6 +82,120 @@ def alienzinho(path):
     img.save(path)
 
 
+def faces_caixa(u, v, w, h, d):
+    """Retângulos (x, y, largura, altura) de cada face na UV de caixa."""
+    return {
+        "cima": (u + d, v, w, d), "baixo": (u + d + w, v, w, d),
+        "direita": (u, v + d, d, h), "frente": (u + d, v + d, w, h),
+        "esquerda": (u + d + w, v + d, d, h), "tras": (u + 2 * d + w, v + d, w, h),
+    }
+
+
+def pintar(px, rect, cor, rnd, var=8):
+    x0, y0, w, h = rect
+    for y in range(y0, y0 + h):
+        for x in range(x0, x0 + w):
+            px[x, y] = clamp(cor, rnd.randint(-var, var))
+
+
+def capacete_modelo(path):
+    """Capacete no corpo do jogador: 64x32, cabeça na UV de caixa (0,0) tamanho 8."""
+    rnd = random.Random(21)
+    img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    px = img.load()
+    branco, cinza = (232, 236, 240), (150, 156, 166)
+    for nome, rect in faces_caixa(0, 0, 8, 8, 8).items():
+        pintar(px, rect, branco, rnd, 6)
+        x0, y0, w, h = rect
+        for x in range(x0, x0 + w):           # borda inferior cinza
+            px[x, y0 + h - 1] = cinza + (255,)
+    # viseira escura na frente (região 8..16, 8..16)
+    for y in range(2, 6):
+        for x in range(1, 7):
+            px[8 + x, 8 + y] = (25, 50, 110, 255) if y > 2 else (40, 80, 150, 255)
+    px[8 + 2, 8 + 3] = px[8 + 3, 8 + 3] = (170, 210, 255, 255)   # reflexo
+    # luzinha na lateral
+    px[2, 11] = (255, 80, 60, 255)
+    px[21, 11] = (255, 80, 60, 255)
+    img.save(path)
+
+
+def capacete_icone(path):
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 8) ** 2) ** 0.5
+            if d < 6.5:
+                px[x, y] = (232, 236, 240, 255)
+            elif d < 7.4:
+                px[x, y] = (120, 126, 136, 255)
+    for y in range(6, 11):
+        for x in range(4, 12):
+            px[x, y] = (25, 50, 110, 255)
+    px[5, 7] = px[6, 7] = (170, 210, 255, 255)
+    for x in range(3, 13):
+        px[x, 13] = (150, 156, 166, 255)
+    img.save(path)
+
+
+def foguete_modelo(path):
+    """Foguete: textura 64x64 seguindo os cubos de geometry.foguete."""
+    rnd = random.Random(33)
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    px = img.load()
+    branco, vermelho, cinza = (235, 235, 240), (210, 45, 45), (70, 72, 80)
+    corpo = faces_caixa(0, 0, 10, 24, 10)
+    for nome, rect in corpo.items():
+        pintar(px, rect, branco, rnd, 5)
+        if nome not in ("cima", "baixo"):
+            x0, y0, w, h = rect
+            for y in range(y0 + h - 4, y0 + h):          # faixa vermelha embaixo
+                for x in range(x0, x0 + w):
+                    px[x, y] = clamp(vermelho, rnd.randint(-6, 6))
+            for x in range(x0, x0 + w):                   # risco no topo
+                px[x, y0] = clamp(vermelho, 0)
+    # janela redonda na frente
+    fx, fy, fw, fh = corpo["frente"]
+    cx, cy = fx + 4.5, fy + 6.5
+    for y in range(fy, fy + fh):
+        for x in range(fx, fx + fw):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if d < 2.2:
+                px[x, y] = (90, 170, 235, 255)
+            elif d < 3.2:
+                px[x, y] = (120, 124, 134, 255)
+    px[int(cx) - 1, int(cy) - 1] = (220, 240, 255, 255)
+    for u, v, w, h, d in [(0, 34, 8, 6, 8), (32, 34, 4, 4, 4), (48, 34, 2, 3, 2)]:   # nariz
+        for rect in faces_caixa(u, v, w, h, d).values():
+            pintar(px, rect, vermelho, rnd, 8)
+    for u, v, w, h, d in [(40, 0, 4, 12, 2), (40, 14, 2, 12, 4)]:                  # aletas
+        for rect in faces_caixa(u, v, w, h, d).values():
+            pintar(px, rect, vermelho, rnd, 8)
+    for rect in faces_caixa(0, 48, 6, 3, 6).values():                               # motor
+        pintar(px, rect, cinza, rnd, 6)
+    img.save(path)
+
+
+def foguete_icone(path):
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    # foguete na diagonal: corpo de (4,11) até (11,4)
+    for i in range(8):
+        x, y = 4 + i, 11 - i
+        for dx, dy in [(0, 0), (1, 0), (0, -1), (-1, 0), (0, 1)]:
+            px[x + dx, y + dy] = (235, 235, 240, 255)
+    for x, y in [(12, 3), (11, 3), (12, 4), (13, 2)]:
+        px[x, y] = (210, 45, 45, 255)
+    for x, y in [(2, 11), (3, 12), (4, 13), (2, 12), (3, 13)]:
+        px[x, y] = (210, 45, 45, 255)
+    px[8, 7] = (90, 170, 235, 255)
+    for x, y in [(2, 14), (1, 15), (3, 14)]:
+        px[x, y] = (255, 170, 40, 255)
+    px[1, 14] = (255, 230, 120, 255)
+    img.save(path)
+
+
 def icone(path):
     base = Image.open(os.path.join(RP, "textures/blocks/meteorito.png")).convert("RGBA")
     estrela = Image.open(os.path.join(RP, "textures/items/fragmento_estelar.png"))
@@ -90,8 +204,12 @@ def icone(path):
 
 
 def main():
-    for d in ("items", "blocks", "entity"):
+    for d in ("items", "blocks", "entity", "models/armor"):
         os.makedirs(os.path.join(RP, "textures", d), exist_ok=True)
+    capacete_modelo(os.path.join(RP, "textures/models/armor/capacete_espacial.png"))
+    capacete_icone(os.path.join(RP, "textures/items/capacete_espacial.png"))
+    foguete_modelo(os.path.join(RP, "textures/entity/foguete.png"))
+    foguete_icone(os.path.join(RP, "textures/items/foguete.png"))
     fragmento_estelar(os.path.join(RP, "textures/items/fragmento_estelar.png"))
     meteorito(os.path.join(RP, "textures/blocks/meteorito.png"))
     alienzinho(os.path.join(RP, "textures/entity/alienzinho.png"))

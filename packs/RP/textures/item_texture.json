@@ -4,6 +4,12 @@
   "texture_data": {
     "espaco_fragmento_estelar": {
       "textures": "textures/items/fragmento_estelar"
+    },
+    "espaco_capacete_espacial": {
+      "textures": "textures/items/capacete_espacial"
+    },
+    "espaco_foguete": {
+      "textures": "textures/items/foguete"
     }
   }
 }
