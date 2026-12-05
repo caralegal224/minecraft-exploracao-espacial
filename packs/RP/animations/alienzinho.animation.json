@@ -1,0 +1,50 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.alienzinho.andar": {
+      "loop": true,
+      "bones": {
+        "perna_esq": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 60 * query.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "perna_dir": {
+          "rotation": [
+            "-math.cos(query.modified_distance_moved * 38.17) * 60 * query.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "braco_esq": {
+          "rotation": [
+            "-math.cos(query.modified_distance_moved * 38.17) * 60 * query.modified_move_speed",
+            0,
+            0
+          ]
+        },
+        "braco_dir": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 60 * query.modified_move_speed",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.alienzinho.olhar": {
+      "loop": true,
+      "bones": {
+        "cabeca": {
+          "rotation": [
+            "query.target_x_rotation",
+            "query.target_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

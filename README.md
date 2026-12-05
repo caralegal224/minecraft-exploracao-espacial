@@ -1,0 +1,42 @@
+# Exploração Espacial — add-on para Minecraft Bedrock
+
+Add-on de exploração espacial feito aos poucos, versão por versão.
+Funciona no Minecraft Bedrock (celular, tablet, console e Windows), sem experimentos ativados.
+
+## Conteúdo atual (v0.1.0)
+
+| | Nome | Detalhes |
+|---|---|---|
+| Bloco | **Meteorito** | Rocha com veios incandescentes, brilha fraco. Quebrado, solta 1–3 Fragmentos Estelares |
+| Item | **Fragmento Estelar** | Material base para as próximas versões |
+| Mob | **Alienzinho** | Pequeno visitante de traje espacial. Anda à toa, vira a cabeça pra te olhar, foge quando apanha e pode soltar fragmentos |
+
+No modo Criativo, pesquise "meteorito", "estelar" ou "alienzinho". O mob aparece pelo **Ovo Gerador de Alienzinho**.
+
+## Como instalar no celular (Android)
+
+1. Baixe o arquivo `ExploracaoEspacial-vX.Y.Z.mcaddon`.
+2. Abra pelo **ZArchiver**: toque rápido no arquivo, depois na **setinha ↗** ao lado de "Exibir", e escolha **Minecraft**.
+3. No mundo, ative **Exploração Espacial** em *Pacotes de Comportamento* (o de recursos vem junto).
+
+Ao atualizar para uma versão nova, basta importar o arquivo novo: a versão maior substitui a antiga.
+
+## Estrutura do projeto
+
+```
+packs/BP/     pacote de comportamento (o que as coisas fazem)
+packs/RP/     pacote de recursos (texturas, modelos, animações, nomes)
+tools/texturas.py   desenha as texturas em pixel art
+tools/build.py      valida os JSON e gera dist/*.mcaddon
+VERSION             versão atual (copiada para os manifest.json no build)
+CHANGELOG.md        o que mudou em cada versão
+```
+
+Para gerar o add-on:
+
+```bash
+python3 tools/texturas.py
+python3 tools/build.py
+```
+
+Requer Python 3 e Pillow (`pip install pillow`).

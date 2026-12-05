@@ -1,0 +1,4 @@
+entity.espaco:alienzinho.name=Alienzinho
+item.spawn_egg.entity.espaco:alienzinho.name=Ovo Gerador de Alienzinho
+item.espaco:fragmento_estelar=Fragmento Estelar
+tile.espaco:meteorito.name=Meteorito
