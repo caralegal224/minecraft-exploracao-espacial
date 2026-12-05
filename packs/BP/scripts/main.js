@@ -1,67 +1,175 @@
 // Exploração Espacial — scripts
 // - Capacete Espacial: visão noturna + respiração aquática enquanto vestido
-// - Foguete: voa na direção em que o piloto está olhando
-import { world, system, EquipmentSlot } from "@minecraft/server";
+// - Foguete: pilotado pelo joystick, câmera em terceira pessoa
+// - Alienzinhos: aparecem em cima de meteoritos perto dos jogadores
+import * as mc from "@minecraft/server";
+
+const { world, system } = mc;
 
 const CAPACETE = "espaco:capacete_espacial";
 const FOGUETE = "espaco:foguete_entidade";
+const METEORITO = "espaco:meteorito";
+const ALIEN = "espaco:alienzinho";
 const DIMENSOES = ["overworld", "nether", "the_end"];
-const VELOCIDADE = 0.45; // blocos por tick (~9 blocos/s)
 
 // ---------------------------------------------------------- capacete
 function atualizarCapacetes() {
   for (const player of world.getAllPlayers()) {
     try {
-      const equip = player.getComponent("minecraft:equippable");
-      const cabeca = equip?.getEquipment(EquipmentSlot.Head);
+      const cabeca = player.getComponent("minecraft:equippable")?.getEquipment(mc.EquipmentSlot.Head);
       if (cabeca?.typeId !== CAPACETE) continue;
-      // 20 s de duração renovados a cada 2 s: a visão noturna nunca chega a piscar
+      // 20 s renovados a cada 2 s: a visão noturna nunca chega a piscar
       player.addEffect("night_vision", 400, { amplifier: 0, showParticles: false });
       player.addEffect("water_breathing", 400, { amplifier: 0, showParticles: false });
-    } catch {
-      // jogador saindo do mundo etc.: ignora
-    }
+    } catch {}
   }
 }
 
 // ---------------------------------------------------------- foguete
-function atualizarFoguetes() {
-  for (const nome of DIMENSOES) {
-    let foguetes;
-    try {
-      foguetes = world.getDimension(nome).getEntities({ type: FOGUETE });
-    } catch {
-      continue;
-    }
-    for (const foguete of foguetes) {
-      try {
-        const piloto = foguete.getComponent("minecraft:rideable")?.getRiders()[0];
-        if (!piloto) continue;
+const VEL_MAX = 0.6;     // blocos por tick (~12 blocos/s)
+const SUAVIDADE = 0.15;  // 0..1: quanto a velocidade se aproxima do alvo a cada tick
+const QUEDA = 0.06;      // gravidade aplicada quando ninguém está pilotando
 
-        const dir = piloto.getViewDirection();
-        foguete.clearVelocity();
-        foguete.applyImpulse({ x: dir.x * VELOCIDADE, y: dir.y * VELOCIDADE + 0.04, z: dir.z * VELOCIDADE });
-        foguete.setRotation({ x: 0, y: piloto.getRotation().y });
+const pilotosAtivos = new Map(); // id do jogador -> objeto Player
 
-        // fogo saindo do motor
-        if (system.currentTick % 2 === 0) {
-          const p = foguete.location;
-          foguete.dimension.spawnParticle("minecraft:basic_flame_particle", { x: p.x, y: p.y + 0.1, z: p.z });
-          foguete.dimension.spawnParticle("minecraft:basic_smoke_particle", { x: p.x, y: p.y - 0.1, z: p.z });
-        }
-      } catch {
-        // foguete destruído no meio do tick etc.: ignora
-      }
+function comando(entidade, cmd) {
+  try { entidade.runCommand(cmd); } catch {}
+}
+
+/** Lê o joystick do piloto. Devolve {frente, lado, subir} ou null se a API não existir. */
+function lerControles(piloto) {
+  const input = piloto.inputInfo;
+  if (!input?.getMovementVector) return null;
+  const mov = input.getMovementVector(); // y = frente/trás, x = esquerda/direita
+  let subir = 0;
+  try {
+    if (mc.InputButton && mc.ButtonState) {
+      if (input.getButtonState(mc.InputButton.Jump) === mc.ButtonState.Pressed) subir = 1;
     }
+  } catch {}
+  return { frente: mov.y, lado: mov.x, subir };
+}
+
+function pilotar(foguete, piloto) {
+  const olhar = piloto.getViewDirection();
+  const yaw = (piloto.getRotation().y * Math.PI) / 180;
+  const ctrl = lerControles(piloto);
+
+  let alvo;
+  if (ctrl) {
+    // frente/trás: na direção do olhar (inclui subir/descer olhando pra cima/baixo)
+    // esquerda/direita: de lado, sempre na horizontal
+    const ladoX = Math.cos(yaw), ladoZ = Math.sin(yaw);
+    alvo = {
+      x: (olhar.x * ctrl.frente - ladoX * ctrl.lado) * VEL_MAX,
+      y: olhar.y * ctrl.frente * VEL_MAX + ctrl.subir * VEL_MAX * 0.6,
+      z: (olhar.z * ctrl.frente - ladoZ * ctrl.lado) * VEL_MAX,
+    };
+  } else {
+    // versão do jogo sem leitura de joystick: segue o olhar (comportamento antigo)
+    alvo = { x: olhar.x * VEL_MAX * 0.75, y: olhar.y * VEL_MAX * 0.75, z: olhar.z * VEL_MAX * 0.75 };
+  }
+
+  // aproxima a velocidade atual do alvo aos poucos: aceleração e freio suaves
+  const v = foguete.getVelocity();
+  foguete.applyImpulse({
+    x: (alvo.x - v.x) * SUAVIDADE,
+    y: (alvo.y - v.y) * SUAVIDADE,
+    z: (alvo.z - v.z) * SUAVIDADE,
+  });
+  foguete.setRotation({ x: 0, y: piloto.getRotation().y });
+
+  const forca = Math.abs(alvo.x) + Math.abs(alvo.y) + Math.abs(alvo.z);
+  if (forca > 0.05 && system.currentTick % 2 === 0) {
+    const p = foguete.location;
+    foguete.dimension.spawnParticle("minecraft:basic_flame_particle", { x: p.x, y: p.y + 0.1, z: p.z });
+    foguete.dimension.spawnParticle("minecraft:basic_smoke_particle", { x: p.x, y: p.y - 0.1, z: p.z });
   }
 }
 
+function atualizarFoguetes() {
+  const pilotosAgora = new Map();
+
+  for (const nome of DIMENSOES) {
+    let foguetes;
+    try { foguetes = world.getDimension(nome).getEntities({ type: FOGUETE }); } catch { continue; }
+
+    for (const foguete of foguetes) {
+      try {
+        const piloto = foguete.getComponent("minecraft:rideable")?.getRiders()[0];
+        if (piloto?.typeId === "minecraft:player") {
+          pilotosAgora.set(piloto.id, piloto);
+          pilotar(foguete, piloto);
+        } else if (!foguete.isOnGround) {
+          // sem piloto: cai devagar (a gravidade normal está desligada no foguete)
+          foguete.applyImpulse({ x: 0, y: -QUEDA, z: 0 });
+        } else {
+          foguete.clearVelocity();
+        }
+      } catch {}
+    }
+  }
+
+  // entrou no foguete: câmera em terceira pessoa
+  for (const [id, piloto] of pilotosAgora) {
+    if (!pilotosAtivos.has(id)) comando(piloto, "camera @s set minecraft:third_person");
+  }
+  // saiu do foguete: câmera volta ao normal + queda lenta por 6 s
+  for (const [id, piloto] of pilotosAtivos) {
+    if (pilotosAgora.has(id)) continue;
+    try {
+      if (piloto.isValid === false) continue;
+      comando(piloto, "camera @s clear");
+      piloto.addEffect("slow_falling", 120, { amplifier: 0, showParticles: false });
+    } catch {}
+  }
+  pilotosAtivos.clear();
+  for (const [id, p] of pilotosAgora) pilotosAtivos.set(id, p);
+}
+
+// ---------------------------------------------------------- alienzinhos
+// As regras de spawn do jogo não funcionam bem em blocos personalizados,
+// então o script procura meteoritos perto dos jogadores e põe aliens neles.
+const RAIO_BUSCA = 40;
+const PASSO = 3;
+const MAX_ALIENS_PERTO = 3;
+const CHANCE = 0.5;
+
+function procurarMeteoritos() {
+  for (const player of world.getAllPlayers()) {
+    try {
+      const dim = player.dimension;
+      if (dim.id !== "minecraft:overworld" || !dim.getTopmostBlock) continue;
+      const base = player.location;
+      const offX = Math.floor(Math.random() * PASSO), offZ = Math.floor(Math.random() * PASSO);
+      const achados = [];
+
+      for (let dx = -RAIO_BUSCA + offX; dx <= RAIO_BUSCA; dx += PASSO) {
+        for (let dz = -RAIO_BUSCA + offZ; dz <= RAIO_BUSCA; dz += PASSO) {
+          if (dx * dx + dz * dz < 12 * 12) continue; // não nasce colado no jogador
+          try {
+            const bloco = dim.getTopmostBlock({ x: Math.floor(base.x) + dx, z: Math.floor(base.z) + dz });
+            if (bloco?.typeId === METEORITO) achados.push(bloco.location);
+          } catch {}
+        }
+      }
+      if (!achados.length || Math.random() > CHANCE) continue;
+
+      const local = achados[Math.floor(Math.random() * achados.length)];
+      const perto = dim.getEntities({ type: ALIEN, location: local, maxDistance: 32 });
+      if (perto.length >= MAX_ALIENS_PERTO) continue;
+      dim.spawnEntity(ALIEN, { x: local.x + 0.5, y: local.y + 1, z: local.z + 0.5 });
+    } catch {}
+  }
+}
+
+// ---------------------------------------------------------- início
 function iniciar() {
   system.runInterval(atualizarCapacetes, 40);
   system.runInterval(atualizarFoguetes, 1);
+  system.runInterval(procurarMeteoritos, 200); // a cada 10 s
 }
 
-// Na API 2.x o mundo só pode ser acessado depois de carregado
 if (world.afterEvents?.worldLoad) {
   world.afterEvents.worldLoad.subscribe(iniciar);
 } else {

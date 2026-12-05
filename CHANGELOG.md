@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1
+- **Foguete** agora é pilotado pelo **joystick**: frente/trás vai na direção do olhar (olhe pra cima e vá pra frente pra subir), esquerda/direita vai de lado. Sem mexer o joystick, ele **fica parado no ar**. O botão de pular também sobe (se a versão do jogo permitir).
+- Ao embarcar, a câmera muda pra **terceira pessoa**; ao sair, volta ao normal.
+- Ao sair do foguete você ganha **queda lenta** por 6 s.
+- Aceleração e freio suaves; sem piloto o foguete desce devagar até o chão.
+- **Alienzinhos** agora aparecem por script: a cada 10 s o jogo procura meteoritos num raio de 40 blocos e coloca um alien em cima (máximo 3 por região). A regra de spawn antiga, que não funcionava, foi removida.
+
 ## v0.2.0
 - **Capacete Espacial**: armadura de cabeça (proteção 2, durabilidade 250, encantável, reparável com Fragmento Estelar). Enquanto vestido dá **visão noturna** e **respiração aquática**.
   Receita: `F I F / I V I` (F = Fragmento Estelar, I = barra de ferro, V = vidro).
