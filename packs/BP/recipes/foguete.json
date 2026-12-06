@@ -5,7 +5,7 @@
       "identifier": "espaco:foguete_receita"
     },
     "tags": [
-      "crafting_table"
+      "espaco_bancada"
     ],
     "pattern": [
       " F ",
@@ -24,7 +24,8 @@
       }
     },
     "result": {
-      "item": "espaco:foguete"
+      "item": "espaco:foguete",
+      "count": 1
     }
   }
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.0 — A Lua
+- **Ida à Lua**: com o foguete, suba acima da altura 260 para chegar à Lua (uma região do End com terreno lunar gerado por script: regolito, crateras e depósitos de meteorito). Gravidade baixa (pulo alto + queda lenta), sem oxigênio sem capacete. Volte subindo acima de 232; resgate automático se cair da Lua. Indicador de altitude no foguete.
+- **Bancada Espacial**: nova mesa de trabalho. Capacete e Foguete agora são feitos nela.
+- **Traje completo**: Peitoral, Calças e Botas Espaciais. Conjunto completo dá velocidade, pulo alto e amortecimento de quedas. Correção de duplicação vale para todas as peças.
+- **Alienzinhos mais vivos**: antenas animadas, respiração, aceno quando estão parados, **sons próprios** (bipes, dor, morte), seguem quem segura Fragmento Estelar e **trocam** um fragmento por um item aleatório.
+- **Guardião Alien**: alien grande e hostil que patrulha a Lua, com sons graves próprios.
+- Novo bloco **Regolito Lunar**.
+
 ## v0.2.4
 - **Alienzinhos**: corrigido de vez. A busca ignorava meteoritos a menos de 12 blocos do jogador, justamente quando você estava perto deles. Agora só evita nascer a menos de 4 blocos de você. A busca roda a cada 5 s, num raio de 32 blocos.
 - **Detector de meteoritos**: segurando um **Fragmento Estelar**, aparece na tela se há meteorito por perto e quantos Alienzinhos existem na área.

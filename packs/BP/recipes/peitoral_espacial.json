@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "espaco:peitoral_espacial_receita"
+    },
+    "tags": [
+      "espaco_bancada"
+    ],
+    "pattern": [
+      "F F",
+      "IFI",
+      "III"
+    ],
+    "key": {
+      "F": {
+        "item": "espaco:fragmento_estelar"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "espaco:peitoral_espacial",
+      "count": 1
+    }
+  }
+}

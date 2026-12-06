@@ -6,6 +6,18 @@
   "texture_data": {
     "espaco_meteorito": {
       "textures": "textures/blocks/meteorito"
+    },
+    "espaco_bancada_topo": {
+      "textures": "textures/blocks/bancada_topo"
+    },
+    "espaco_bancada_lado": {
+      "textures": "textures/blocks/bancada_lado"
+    },
+    "espaco_bancada_base": {
+      "textures": "textures/blocks/bancada_base"
+    },
+    "espaco_regolito": {
+      "textures": "textures/blocks/regolito"
     }
   }
 }

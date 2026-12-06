@@ -5,7 +5,7 @@
       "identifier": "espaco:capacete_espacial_receita"
     },
     "tags": [
-      "crafting_table"
+      "espaco_bancada"
     ],
     "pattern": [
       "FIF",
@@ -23,7 +23,8 @@
       }
     },
     "result": {
-      "item": "espaco:capacete_espacial"
+      "item": "espaco:capacete_espacial",
+      "count": 1
     }
   }
 }

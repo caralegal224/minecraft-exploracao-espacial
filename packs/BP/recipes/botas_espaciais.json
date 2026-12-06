@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "espaco:botas_espaciais_receita"
+    },
+    "tags": [
+      "espaco_bancada"
+    ],
+    "pattern": [
+      "F F",
+      "I I"
+    ],
+    "key": {
+      "F": {
+        "item": "espaco:fragmento_estelar"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "espaco:botas_espaciais",
+      "count": 1
+    }
+  }
+}

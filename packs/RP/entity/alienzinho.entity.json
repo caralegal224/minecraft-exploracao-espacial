@@ -14,12 +14,16 @@
       },
       "animations": {
         "andar": "animation.alienzinho.andar",
-        "olhar": "animation.alienzinho.olhar"
+        "olhar": "animation.alienzinho.olhar",
+        "respirar": "animation.alienzinho.respirar",
+        "acenar": "animation.alienzinho.acenar"
       },
       "scripts": {
         "animate": [
           "andar",
-          "olhar"
+          "olhar",
+          "respirar",
+          "acenar"
         ]
       },
       "render_controllers": [

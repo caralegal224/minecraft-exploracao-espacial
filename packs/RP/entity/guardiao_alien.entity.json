@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "espaco:guardiao_alien",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guardiao_alien"
+      },
+      "geometry": {
+        "default": "geometry.alienzinho"
+      },
+      "animations": {
+        "andar": "animation.alienzinho.andar",
+        "olhar": "animation.alienzinho.olhar",
+        "respirar": "animation.alienzinho.respirar"
+      },
+      "scripts": {
+        "scale": "1.6",
+        "animate": [
+          "andar",
+          "olhar",
+          "respirar"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#6A2C91",
+        "overlay_color": "#E03131"
+      }
+    }
+  }
+}

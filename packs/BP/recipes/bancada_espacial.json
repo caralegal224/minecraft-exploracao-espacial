@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "espaco:bancada_espacial_receita"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "FFF",
+      "ITI",
+      "III"
+    ],
+    "key": {
+      "F": {
+        "item": "espaco:fragmento_estelar"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "T": {
+        "item": "minecraft:crafting_table"
+      }
+    },
+    "result": {
+      "item": "espaco:bancada_espacial",
+      "count": 1
+    }
+  }
+}

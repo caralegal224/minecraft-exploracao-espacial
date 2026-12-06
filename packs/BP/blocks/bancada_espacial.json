@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "espaco:bancada_espacial",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Bancada Espacial",
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "espaco_bancada_lado",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "espaco_bancada_topo",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "espaco_bancada_base",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:crafting_table": {
+        "crafting_tags": [
+          "espaco_bancada"
+        ],
+        "table_name": "Bancada Espacial"
+      },
+      "minecraft:light_emission": 4,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#8A93A6"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "espaco.alien.ambient": {
+      "category": "neutral",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/alien_ambient1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/espaco/alien_ambient2",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/espaco/alien_ambient3",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.alien.hurt": {
+      "category": "neutral",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/alien_hurt",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.alien.death": {
+      "category": "neutral",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/alien_death",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.guardiao.ambient": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/guardiao_ambient1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/espaco/guardiao_ambient2",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.guardiao.hurt": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/guardiao_hurt",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.guardiao.death": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/guardiao_death",
+          "volume": 1.0
+        }
+      ]
+    },
+    "espaco.lua.chegada": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/espaco/chegada_lua",
+          "volume": 0.8
+        }
+      ]
+    },
+    "espaco.alien.troca": {
+      "category": "neutral",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/espaco/alien_troca",
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}

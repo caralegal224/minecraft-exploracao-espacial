@@ -10,6 +10,15 @@
     },
     "espaco_foguete": {
       "textures": "textures/items/foguete"
+    },
+    "espaco_peitoral_espacial": {
+      "textures": "textures/items/peitoral_espacial"
+    },
+    "espaco_calcas_espaciais": {
+      "textures": "textures/items/calcas_espaciais"
+    },
+    "espaco_botas_espaciais": {
+      "textures": "textures/items/botas_espaciais"
     }
   }
 }

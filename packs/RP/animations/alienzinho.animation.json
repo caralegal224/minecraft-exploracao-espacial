@@ -45,6 +45,58 @@
           ]
         }
       }
+    },
+    "animation.alienzinho.respirar": {
+      "loop": true,
+      "bones": {
+        "corpo": {
+          "position": [
+            0,
+            "math.sin(query.life_time * 200) * 0.25",
+            0
+          ]
+        },
+        "antena_esq": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 320) * 12 + 8"
+          ]
+        },
+        "antena_dir": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(query.life_time * 320 + 60) * 12 - 8"
+          ]
+        },
+        "braco_esq": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 200) * 3 - 3"
+          ]
+        }
+      }
+    },
+    "animation.alienzinho.acenar": {
+      "loop": true,
+      "bones": {
+        "braco_dir": {
+          "rotation": [
+            0,
+            0,
+            "(math.mod(query.life_time, 7) < 1.4 && query.modified_move_speed < 0.1) ? (150 + math.sin(query.life_time * 1100) * 25) : 0"
+          ]
+        },
+        "cabeca": {
+          "rotation": [
+            0,
+            0,
+            "(math.mod(query.life_time, 7) < 1.4 && query.modified_move_speed < 0.1) ? math.sin(query.life_time * 550) * 8 : 0"
+          ]
+        }
+      }
     }
   }
 }

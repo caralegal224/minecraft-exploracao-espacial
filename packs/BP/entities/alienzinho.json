@@ -58,6 +58,44 @@
       },
       "minecraft:loot": {
         "table": "loot_tables/entities/alienzinho.json"
+      },
+      "minecraft:ambient_sound_interval": {
+        "value": 5,
+        "range": 8,
+        "event_name": "ambient"
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 3,
+        "speed_multiplier": 1.1,
+        "within_radius": 10,
+        "items": [
+          "espaco:fragmento_estelar"
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "espaco:fragmento_estelar"
+                  }
+                ]
+              }
+            },
+            "use_item": true,
+            "cooldown": 1.0,
+            "swing": true,
+            "interact_text": "Trocar",
+            "spawn_items": {
+              "table": "loot_tables/entities/alien_troca.json"
+            }
+          }
+        ]
       }
     }
   }

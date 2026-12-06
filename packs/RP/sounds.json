@@ -1,0 +1,30 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "espaco:alienzinho": {
+        "volume": 0.8,
+        "pitch": [
+          0.9,
+          1.15
+        ],
+        "events": {
+          "ambient": "espaco.alien.ambient",
+          "hurt": "espaco.alien.hurt",
+          "death": "espaco.alien.death"
+        }
+      },
+      "espaco:guardiao_alien": {
+        "volume": 1.0,
+        "pitch": [
+          0.85,
+          1.0
+        ],
+        "events": {
+          "ambient": "espaco.guardiao.ambient",
+          "hurt": "espaco.guardiao.hurt",
+          "death": "espaco.guardiao.death"
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,14 @@
 entity.espaco:alienzinho.name=Alienzinho
 item.spawn_egg.entity.espaco:alienzinho.name=Ovo Gerador de Alienzinho
+entity.espaco:guardiao_alien.name=Guardião Alien
+item.spawn_egg.entity.espaco:guardiao_alien.name=Ovo Gerador de Guardião Alien
 entity.espaco:foguete_entidade.name=Foguete
 item.espaco:fragmento_estelar=Fragmento Estelar
 item.espaco:capacete_espacial=Capacete Espacial
+item.espaco:peitoral_espacial=Peitoral Espacial
+item.espaco:calcas_espaciais=Calças Espaciais
+item.espaco:botas_espaciais=Botas Espaciais
 item.espaco:foguete=Foguete
 tile.espaco:meteorito.name=Meteorito
-action.interact.embarcar=Embarcar
+tile.espaco:bancada_espacial.name=Bancada Espacial
+tile.espaco:regolito.name=Regolito Lunar
