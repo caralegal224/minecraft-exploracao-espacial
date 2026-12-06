@@ -10,6 +10,7 @@ const CAPACETE = "espaco:capacete_espacial";
 const FOGUETE = "espaco:foguete_entidade";
 const METEORITO = "espaco:meteorito";
 const ALIEN = "espaco:alienzinho";
+const FRAGMENTO = "espaco:fragmento_estelar";
 const DIMENSOES = ["overworld", "nether", "the_end"];
 
 // ---------------------------------------------------------- capacete
@@ -175,10 +176,10 @@ function atualizarFoguetes() {
 // ---------------------------------------------------------- alienzinhos
 // As regras de spawn do jogo não funcionam bem em blocos personalizados,
 // então o script procura meteoritos perto dos jogadores e põe aliens neles.
-const RAIO_BUSCA = 40;
-const PASSO = 3;
+const RAIO_BUSCA = 32;
+const PASSO = 2;
 const MAX_ALIENS_PERTO = 3;
-const CHANCE = 0.5;
+const CHANCE = 0.35;
 
 const PLANTAS = /grass|fern|flower|snow_layer|bush|sapling|dandelion|poppy|tulip|daisy|orchid|allium|bluet|cornflower|lily|leaves|vine|mushroom|dead_bush|petals/;
 function atravessavel(bloco) {
@@ -197,7 +198,6 @@ function procurarMeteoritos() {
 
       for (let dx = -RAIO_BUSCA + offX; dx <= RAIO_BUSCA; dx += PASSO) {
         for (let dz = -RAIO_BUSCA + offZ; dz <= RAIO_BUSCA; dz += PASSO) {
-          if (dx * dx + dz * dz < 12 * 12) continue; // não nasce colado no jogador
           try {
             // o bloco mais alto pode ser grama alta, flor ou neve por cima do meteorito:
             // desce por até 3 blocos "atravessáveis" procurando o meteorito
@@ -210,9 +210,25 @@ function procurarMeteoritos() {
           } catch {}
         }
       }
+      // detector: segurando um Fragmento Estelar, mostra o que há por perto
+      let aliensPerto = 0;
+      try { aliensPerto = dim.getEntities({ type: ALIEN, location: base, maxDistance: RAIO_BUSCA }).length; } catch {}
+      try {
+        const mao = player.getComponent("minecraft:equippable")?.getEquipment(mc.EquipmentSlot.Mainhand);
+        if (mao?.typeId === FRAGMENTO) {
+          const blocos = achados.length;
+          player.onScreenDisplay.setActionBar(
+            blocos ? `§bMeteorito detectado! §f(${blocos} blocos) §a- Aliens por perto: ${aliensPerto}`
+                   : `§7Nenhum meteorito num raio de ${RAIO_BUSCA} blocos §a- Aliens por perto: ${aliensPerto}`);
+        }
+      } catch {}
+
       if (!achados.length || Math.random() > CHANCE) continue;
 
       const local = achados[Math.floor(Math.random() * achados.length)];
+      // não nasce colado no jogador: se o ponto sorteado estiver a menos de 4 blocos, tenta na próxima
+      const ddx = local.x - base.x, ddz = local.z - base.z;
+      if (ddx * ddx + ddz * ddz < 4 * 4) continue;
       const perto = dim.getEntities({ type: ALIEN, location: local, maxDistance: 32 });
       if (perto.length >= MAX_ALIENS_PERTO) continue;
       dim.spawnEntity(ALIEN, { x: local.x + 0.5, y: local.y + 1, z: local.z + 0.5 });
@@ -224,7 +240,7 @@ function procurarMeteoritos() {
 function iniciar() {
   system.runInterval(atualizarCapacetes, 5); // 4x por segundo
   system.runInterval(atualizarFoguetes, 1);
-  system.runInterval(procurarMeteoritos, 200); // a cada 10 s
+  system.runInterval(procurarMeteoritos, 100); // a cada 5 s
 }
 
 // eventos podem ser assinados logo no carregamento do script

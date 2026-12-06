@@ -3,12 +3,12 @@
 Add-on de exploração espacial feito aos poucos, versão por versão.
 Funciona no Minecraft Bedrock (celular, tablet, console e Windows) 1.21.90 ou mais novo, sem experimentos ativados.
 
-## Conteúdo atual (v0.2.3)
+## Conteúdo atual (v0.2.4)
 
 | | Nome | Detalhes |
 |---|---|---|
 | Bloco | **Meteorito** | Rocha com veios incandescentes, brilha fraco. Aparece sozinho pelo mundo. Quebrado, solta 1–3 Fragmentos Estelares |
-| Item | **Fragmento Estelar** | Material base das receitas |
+| Item | **Fragmento Estelar** | Material base das receitas. Segurando na mão, funciona como **detector de meteoritos** |
 | Armadura | **Capacete Espacial** | Dá visão noturna e respiração aquática enquanto vestido |
 | Veículo | **Foguete** | Toque para embarcar (câmera vai pra terceira pessoa). Joystick pra frente voa na direção do olhar; sem joystick fica parado no ar. Agache para sair |
 | Mob | **Alienzinho** | Visitante de traje espacial. Aparece em cima de meteoritos perto de você, anda à toa, vira a cabeça pra te olhar e foge quando apanha |
@@ -29,7 +29,7 @@ No Criativo, pesquise "meteorito", "estelar", "capacete", "foguete" ou "alienzin
 ## Download
 
 Todas as versões ficam na pasta [`downloads/`](downloads/). A mais recente:
-**[ExploracaoEspacial-v0.2.3.mcaddon](downloads/ExploracaoEspacial-v0.2.3.mcaddon)**
+**[ExploracaoEspacial-v0.2.4.mcaddon](downloads/ExploracaoEspacial-v0.2.4.mcaddon)**
 (abra o link e toque em *Download* / *View raw*).
 
 ## Como instalar no celular (Android)

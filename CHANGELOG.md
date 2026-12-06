@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.4
+- **Alienzinhos**: corrigido de vez. A busca ignorava meteoritos a menos de 12 blocos do jogador, justamente quando você estava perto deles. Agora só evita nascer a menos de 4 blocos de você. A busca roda a cada 5 s, num raio de 32 blocos.
+- **Detector de meteoritos**: segurando um **Fragmento Estelar**, aparece na tela se há meteorito por perto e quantos Alienzinhos existem na área.
+
 ## v0.2.3
 - **Alienzinhos** voltaram a aparecer: com os meteoritos encravados no chão, grama alta e flores por cima escondiam o meteorito da busca. Agora a busca olha também por baixo das plantas.
 - **Capacete Espacial**: ao tirar, a visão noturna e a respiração aquática somem na hora (poções mais longas são mantidas).
