@@ -13,14 +13,32 @@ const ALIEN = "espaco:alienzinho";
 const DIMENSOES = ["overworld", "nether", "the_end"];
 
 // ---------------------------------------------------------- capacete
+const EFEITOS_CAPACETE = ["night_vision", "water_breathing"];
+const DURACAO = 400;            // 20 s
+const usandoCapacete = new Set(); // ids de quem estava de capacete na última checagem
+
 function atualizarCapacetes() {
   for (const player of world.getAllPlayers()) {
     try {
       const cabeca = player.getComponent("minecraft:equippable")?.getEquipment(mc.EquipmentSlot.Head);
-      if (cabeca?.typeId !== CAPACETE) continue;
-      // 20 s renovados a cada 2 s: a visão noturna nunca chega a piscar
-      player.addEffect("night_vision", 400, { amplifier: 0, showParticles: false });
-      player.addEffect("water_breathing", 400, { amplifier: 0, showParticles: false });
+      if (cabeca?.typeId === CAPACETE) {
+        usandoCapacete.add(player.id);
+        for (const efeito of EFEITOS_CAPACETE) {
+          // renova antes de cair abaixo de 15 s: a visão noturna nunca chega a piscar
+          const atual = player.getEffect(efeito);
+          if (!atual || atual.duration < 300) {
+            player.addEffect(efeito, DURACAO, { amplifier: 0, showParticles: false });
+          }
+        }
+      } else if (usandoCapacete.has(player.id)) {
+        // tirou o capacete: remove os efeitos na hora
+        // (só os que vieram do capacete; uma poção mais longa é mantida)
+        usandoCapacete.delete(player.id);
+        for (const efeito of EFEITOS_CAPACETE) {
+          const atual = player.getEffect(efeito);
+          if (atual && atual.duration <= DURACAO) player.removeEffect(efeito);
+        }
+      }
     } catch {}
   }
 }
@@ -162,6 +180,12 @@ const PASSO = 3;
 const MAX_ALIENS_PERTO = 3;
 const CHANCE = 0.5;
 
+const PLANTAS = /grass|fern|flower|snow_layer|bush|sapling|dandelion|poppy|tulip|daisy|orchid|allium|bluet|cornflower|lily|leaves|vine|mushroom|dead_bush|petals/;
+function atravessavel(bloco) {
+  const id = bloco.typeId;
+  return bloco.isAir || (id !== "minecraft:grass_block" && PLANTAS.test(id));
+}
+
 function procurarMeteoritos() {
   for (const player of world.getAllPlayers()) {
     try {
@@ -175,8 +199,14 @@ function procurarMeteoritos() {
         for (let dz = -RAIO_BUSCA + offZ; dz <= RAIO_BUSCA; dz += PASSO) {
           if (dx * dx + dz * dz < 12 * 12) continue; // não nasce colado no jogador
           try {
-            const bloco = dim.getTopmostBlock({ x: Math.floor(base.x) + dx, z: Math.floor(base.z) + dz });
-            if (bloco?.typeId === METEORITO) achados.push(bloco.location);
+            // o bloco mais alto pode ser grama alta, flor ou neve por cima do meteorito:
+            // desce por até 3 blocos "atravessáveis" procurando o meteorito
+            let bloco = dim.getTopmostBlock({ x: Math.floor(base.x) + dx, z: Math.floor(base.z) + dz });
+            for (let i = 0; bloco && i < 4; i++) {
+              if (bloco.typeId === METEORITO) { achados.push(bloco.location); break; }
+              if (!atravessavel(bloco)) break;
+              bloco = bloco.below();
+            }
           } catch {}
         }
       }
@@ -192,7 +222,7 @@ function procurarMeteoritos() {
 
 // ---------------------------------------------------------- início
 function iniciar() {
-  system.runInterval(atualizarCapacetes, 40);
+  system.runInterval(atualizarCapacetes, 5); // 4x por segundo
   system.runInterval(atualizarFoguetes, 1);
   system.runInterval(procurarMeteoritos, 200); // a cada 10 s
 }

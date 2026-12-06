@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.3
+- **Alienzinhos** voltaram a aparecer: com os meteoritos encravados no chão, grama alta e flores por cima escondiam o meteorito da busca. Agora a busca olha também por baixo das plantas.
+- **Capacete Espacial**: ao tirar, a visão noturna e a respiração aquática somem na hora (poções mais longas são mantidas).
+
 ## v0.2.2
 - **Foguete**: esquerda/direita do joystick estavam invertidas; corrigido.
 - **Meteoritos** não aparecem mais flutuando: agora ficam encravados no chão (só substituem terra, pedra, areia etc., nunca o ar).
